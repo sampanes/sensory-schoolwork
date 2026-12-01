@@ -173,17 +173,26 @@ export function buildMaze(week: Week, mazeIndex: number): Puzzle | null {
   const addCandidate = (raw: string) => {
     const word = raw.trim().replace(/[.!?,]+$/, "");
     const key = word.toLowerCase();
-    // "I" stays capitalised; any other sentence-initial capital is dropped.
-    const shown = key === "i" ? "I" : key;
+    const shown = key === "i" ? "I" : word;
     if (word && !taken.has(key) && !sentenceKeys.some((own) => couldStandIn(own, key))) {
       taken.add(key);
       candidates.push(shown);
     }
   };
 
+  /*
+   * Decoys keep real capitals (October, December) so a month is never shown
+   * misspelled. Spelling words are used as written; from another maze's
+   * sentence only the first word is lowercased, since its capital is just the
+   * sentence start ("The", "Leaves") and would look like a place to begin.
+   */
   const ownWords = shuffled(week.words.map((entry) => entry.word), random);
   const otherMazeWords = shuffled(
-    week.mazes.flatMap((other, index) => (index === mazeIndex ? [] : mazeWords(other.sentence))),
+    week.mazes.flatMap((other, index) =>
+      index === mazeIndex
+        ? []
+        : mazeWords(other.sentence).map((word, position) => (position === 0 && word !== "I" ? word.toLowerCase() : word))
+    ),
     random
   );
   [...ownWords, ...otherMazeWords, ...FILLER_WORDS].forEach(addCandidate);

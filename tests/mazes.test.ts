@@ -197,3 +197,17 @@ test("random sentences from 2 to 16 words always trace one way", () => {
     assertSolvableOneWay(puzzle, sentence, `round ${round} ("${sentence}")`);
   }
 });
+
+test("decoys keep real capitals but drop a sentence-start capital (October, not october or The)", () => {
+  const week = syntheticWeek(
+    ["We play in the snow", "Leaves fall in October", "The cat sat on a mat"],
+    ["December", "October", "snow", "cat"]
+  );
+  const decoys = buildWeekMazes(week).flatMap((puzzle) => {
+    const onPath = new Set(puzzle.solution_cells.map((cell) => `${cell.row - 1},${cell.col - 1}`));
+    return puzzle.grid.flatMap((row, r) => row.filter((_, c) => !onPath.has(`${r},${c}`)));
+  });
+  assert.ok(decoys.includes("December"), "a capitalised spelling word should appear as written");
+  assert.ok(!decoys.includes("december") && !decoys.includes("october"), "a month must never appear in lowercase");
+  assert.ok(!decoys.includes("The") && !decoys.includes("Leaves"), "a sentence-start capital should be dropped");
+});
