@@ -1,6 +1,7 @@
 import type { Week } from "./types";
 import { WEEK_2026_11_09 } from "./week-2026-11-09";
 import { WEEK_2026_11_30 } from "./week-2026-11-30";
+import { WEEK_2026_12_07 } from "./week-2026-12-07";
 
 export type { Week, WeeklyMaze } from "./types";
 
@@ -11,7 +12,7 @@ export type { Week, WeeklyMaze } from "./types";
  * To add a week: copy the newest file, rename it to the new Monday's date,
  * and add it to this list.
  */
-const ALL_WEEKS: readonly Week[] = [WEEK_2026_11_09, WEEK_2026_11_30];
+const ALL_WEEKS: readonly Week[] = [WEEK_2026_11_09, WEEK_2026_11_30, WEEK_2026_12_07];
 
 export const WEEKS: readonly Week[] = [...ALL_WEEKS].sort((a, b) => b.weekOf.localeCompare(a.weekOf));
 
