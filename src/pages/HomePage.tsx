@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ACTIVITIES, itemsForGrade, OUTSIDE_SITES } from "../activities";
+import { ACTIVITIES, itemsForGrade, SITE_SECTIONS } from "../activities";
 import ActivityCard from "../components/ActivityCard";
 import OutsideSites from "../components/OutsideSites";
 import {
@@ -67,7 +67,9 @@ export default function HomePage() {
           ))}
         </section>
 
-        <OutsideSites sites={itemsForGrade(OUTSIDE_SITES, grade)} />
+        {itemsForGrade(SITE_SECTIONS, grade).map((section) => (
+          <OutsideSites key={section.title} section={section} />
+        ))}
 
         <footer className="mt-auto rounded-2xl border border-slate-200 bg-white/80 px-4 py-2 text-center text-[11px] leading-tight text-slate-500">
           Built to be used on a phone or tablet with a pen.

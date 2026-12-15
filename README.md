@@ -28,7 +28,7 @@ itself lives in [src/utils/gradePreferences.ts](src/utils/gradePreferences.ts).
 Where the grade tag lives per activity:
 
 - `Activities` (the home page cards): the `grade` field in [src/activities.ts](src/activities.ts). Sound
-  It Out is grade 0, so it stays available at every level. Outside sites carry one too.
+  It Out is grade 0, so it stays available at every level. Each section of outside sites has one too.
 - `Spelling banks`: the `grade` field on each bank in `src/apps/spelling/banks/`.
 - `Sentence mazes`: the optional `grade` field on each puzzle. Absent means grade 1.
 - `Math`: not tagged. Difficulty is already a range on the `Configurations` page.
@@ -156,15 +156,17 @@ ARASAAC pictograms.
 
 ### Add an outside site
 
-Add an entry to `OUTSIDE_SITES` in [src/activities.ts](src/activities.ts):
+Outside sites sit under the activity cards in titled sections, such as "CogAT practice" (grade 2).
+To add one, put it in a section's `sites` in `SITE_SECTIONS` in
+[src/activities.ts](src/activities.ts):
 
 ```ts
-{ title: "Shape puzzles", grade: 1, href: "https://example.com/shapes" },
+{ title: "Shape puzzles", href: "https://example.com/shapes" },
 ```
 
-It shows up under the activity cards in a small "More practice" group and opens in a new tab.
-The group is hidden while the list is empty. Every site gets the same plain tile on purpose, so
-the page stays calm as the list grows. Keep the title to 24 characters so it fits on a phone.
+The `grade` belongs to the section, so a whole section appears at its level. Sites open in a new
+tab. Every site gets the same plain tile on purpose, so the page stays calm as the list grows.
+Keep the title to 24 characters so it fits on a phone.
 
 A new activity inside the app is an entry in `ACTIVITIES` in the same file plus its route in
 [src/App.tsx](src/App.tsx).

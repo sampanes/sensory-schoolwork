@@ -1,22 +1,21 @@
-import type { OutsideSite } from "../activities";
+import { useId } from "react";
+import type { SiteSection } from "../activities";
 
-/** Links to other people's sites, in a new tab so this page stays put. Draws nothing when there are none. */
-export default function OutsideSites({ sites }: { sites: readonly OutsideSite[] }) {
-  if (sites.length === 0) {
-    return null;
-  }
+/** Links to other people's sites, in a new tab so this page stays put. */
+export default function OutsideSites({ section }: { section: SiteSection }) {
+  const headingId = useId();
 
   return (
-    <section aria-labelledby="outside-sites">
+    <section aria-labelledby={headingId}>
       <div className="flex items-baseline justify-between gap-3 px-1">
-        <h2 id="outside-sites" className="text-sm font-bold text-slate-700">
-          More practice
+        <h2 id={headingId} className="text-sm font-bold text-slate-700">
+          {section.title}
         </h2>
         <p className="text-xs text-slate-500">Opens in a new tab</p>
       </div>
       <ul className="mt-2 grid grid-cols-2 gap-2">
-        {sites.map((site) => (
-          <li key={site.href} className="only:col-span-2">
+        {section.sites.map((site) => (
+          <li key={site.href} className="last:odd:col-span-2">
             <a
               href={site.href}
               target="_blank"

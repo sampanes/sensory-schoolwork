@@ -22,12 +22,18 @@ export type Activity = HomeItem & {
   accent: string;
 };
 
-/**
- * Someone else's site. There is no color or description to set, so any number
- * of them still reads as one quiet group under the activities.
- */
-export type OutsideSite = HomeItem & {
+export type OutsideSite = {
+  title: string;
   href: `https://${string}`;
+};
+
+/**
+ * A titled group of other people's sites, shown under the activities. There is
+ * no color or description to set, so any number of sites still reads as one
+ * quiet block.
+ */
+export type SiteSection = HomeItem & {
+  sites: readonly OutsideSite[];
 };
 
 export const ACTIVITIES: readonly Activity[] = [
@@ -61,7 +67,20 @@ export const ACTIVITIES: readonly Activity[] = [
   },
 ];
 
-export const OUTSIDE_SITES: readonly OutsideSite[] = [];
+export const SITE_SECTIONS: readonly SiteSection[] = [
+  {
+    title: "CogAT practice",
+    // Level 8 is the second-grade test.
+    grade: 2,
+    sites: [
+      { title: "OpenedCog", href: "https://remikalir.github.io/openedcog/" },
+      { title: "Gradecairn", href: "https://gradecairn.com/cogat-practice-test/" },
+      { title: "CogAT.org", href: "https://www.cogat.org/free-cogat-practice-test/" },
+      { title: "TestPrep-Online", href: "https://www.testprep-online.com/cogat-8-free-sample#sample" },
+      { title: "Tests.com", href: "https://www.tests.com/practice/cogat-practice-test" },
+    ],
+  },
+];
 
 export function itemsForGrade<T extends HomeItem>(items: readonly T[], grade: Grade): T[] {
   return items.filter((item) => isAvailableAtGrade(item.grade, grade));
