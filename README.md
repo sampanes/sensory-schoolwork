@@ -20,15 +20,15 @@ There is also a `Configurations` page for changing math setup and spelling voice
 The home page has a level switch (`K`, `1`, `2`). Content is tagged with the grade it is
 *introduced* in, and the switch is cumulative: at grade 2 the child still sees everything from
 K and grade 1, because review is the point. Anything above the active level is hidden, so a
-second-grade addition never adds a card to a first grader'"'"'s home screen.
+second-grade addition never adds a card to a first grader's home screen.
 
 The choice is stored in `localStorage` under `app.grade` and defaults to grade 1. The rule
 itself lives in [src/utils/gradePreferences.ts](src/utils/gradePreferences.ts).
 
 Where the grade tag lives per activity:
 
-- `Activities` (the home page cards): the `grade` field in `src/pages/HomePage.tsx`. Sound It
-  Out is grade 0, so it stays available at every level.
+- `Activities` (the home page cards): the `grade` field in [src/activities.ts](src/activities.ts). Sound
+  It Out is grade 0, so it stays available at every level. Outside sites carry one too.
 - `Spelling banks`: the `grade` field on each bank in `src/apps/spelling/banks/`.
 - `Sentence mazes`: the optional `grade` field on each puzzle. Absent means grade 1.
 - `Math`: not tagged. Difficulty is already a range on the `Configurations` page.
@@ -37,7 +37,7 @@ Everything runs in the browser. The app is built with React, TypeScript, and Vit
 
 ## How To Navigate
 
-Start on the home page and tap one of the four activity cards.
+Start on the home page and tap an activity card.
 
 - `/` shows the home page with links to all activities.
 - `/#/math` opens handwriting math.
@@ -153,6 +153,21 @@ Ordinary decoding families and the separate challenge deck live in
 [src/apps/reading/readingWords.ts](src/apps/reading/readingWords.ts). Challenge-deck artwork lives
 in [public/reading/advanced/](public/reading/advanced/) so it stays separate from the licensed
 ARASAAC pictograms.
+
+### Add an outside site
+
+Add an entry to `OUTSIDE_SITES` in [src/activities.ts](src/activities.ts):
+
+```ts
+{ title: "Shape puzzles", grade: 1, href: "https://example.com/shapes" },
+```
+
+It shows up under the activity cards in a small "More practice" group and opens in a new tab.
+The group is hidden while the list is empty. Every site gets the same plain tile on purpose, so
+the page stays calm as the list grows. Keep the title to 24 characters so it fits on a phone.
+
+A new activity inside the app is an entry in `ACTIVITIES` in the same file plus its route in
+[src/App.tsx](src/App.tsx).
 
 ## Local Development
 

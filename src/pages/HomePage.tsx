@@ -1,59 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ACTIVITIES, itemsForGrade, OUTSIDE_SITES } from "../activities";
+import ActivityCard from "../components/ActivityCard";
+import OutsideSites from "../components/OutsideSites";
 import {
   getStoredGrade,
   gradeLabel,
   gradeShortLabel,
   GRADES,
-  isAvailableAtGrade,
   setStoredGrade,
   type Grade,
 } from "../utils/gradePreferences";
-
-type ActivityCard = {
-  title: string;
-  description: string;
-  /**
-   * The grade this activity is introduced in. Activities above the active
-   * grade are hidden, which is the whole point of the switch: a second-grade
-   * activity must not add a card to a first grader's home screen.
-   */
-  grade: Grade;
-  to?: string;
-  accent: string;
-  badge?: string;
-};
-
-const activities: ActivityCard[] = [
-  {
-    title: "Handwriting math",
-    description: "Addition and subtraction with digit recognition.",
-    grade: 1,
-    to: "/math",
-    accent: "from-cyan-500 via-sky-500 to-indigo-600",
-  },
-  {
-    title: "Handwriting spelling",
-    description: "Letter-by-letter spelling with speech and checks.",
-    grade: 1,
-    to: "/spelling",
-    accent: "from-fuchsia-500 via-violet-500 to-indigo-600",
-  },
-  {
-    title: "A-maze-ing sentences",
-    description: "Trace a path through the word grid to build the hidden sentence.",
-    grade: 1,
-    to: "/sentences",
-    accent: "from-amber-500 via-orange-500 to-rose-600",
-  },
-  {
-    title: "Sound It Out",
-    description: "Practice sounding out simple words.",
-    grade: 0,
-    to: "/reading",
-    accent: "from-emerald-500 via-teal-500 to-cyan-600",
-  },
-];
 
 export default function HomePage() {
   const [grade, setGrade] = useState<Grade>(getStoredGrade);
@@ -62,8 +19,6 @@ export default function HomePage() {
     setGrade(next);
     setStoredGrade(next);
   };
-
-  const visibleActivities = activities.filter((item) => isAvailableAtGrade(item.grade, grade));
 
   return (
     <div className="min-h-dvh bg-[radial-gradient(circle_at_top,_rgba(167,139,250,0.18),_transparent_40%),linear-gradient(180deg,_#f8fafc_0%,_#eef2ff_45%,_#f8fafc_100%)] text-slate-900">
@@ -107,46 +62,12 @@ export default function HomePage() {
         </header>
 
         <section className="grid gap-3">
-          {visibleActivities.map((item) => {
-            const inner = (
-              <>
-                <div
-                  className={`h-1.5 w-full rounded-full bg-gradient-to-r ${item.accent} ${item.to ? "opacity-90" : "opacity-50"}`}
-                  aria-hidden
-                />
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h2 className="text-base font-bold text-slate-950">{item.title}</h2>
-                    <p className="mt-1 text-sm leading-snug text-slate-600">{item.description}</p>
-                  </div>
-                  {item.badge ? (
-                    <span className="shrink-0 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
-                      {item.badge}
-                    </span>
-                  ) : null}
-                </div>
-                {item.to ? (
-                  <span className="mt-1 inline-flex text-sm font-bold text-violet-700">Open -&gt;</span>
-                ) : (
-                  <span className="mt-1 text-sm font-semibold text-slate-400">Not linked yet</span>
-                )}
-              </>
-            );
-
-            const cardClass =
-              "block rounded-[1.5rem] border border-white/70 bg-white/90 p-4 text-left shadow-[0_20px_70px_-45px_rgba(15,23,42,0.35)] backdrop-blur transition hover:-translate-y-0.5 hover:shadow-[0_28px_80px_-40px_rgba(76,29,149,0.35)]";
-
-            return item.to ? (
-              <Link key={item.title} to={item.to} className={cardClass}>
-                {inner}
-              </Link>
-            ) : (
-              <div key={item.title} className={`${cardClass} cursor-not-allowed opacity-80`}>
-                {inner}
-              </div>
-            );
-          })}
+          {itemsForGrade(ACTIVITIES, grade).map((activity) => (
+            <ActivityCard key={activity.to} activity={activity} />
+          ))}
         </section>
+
+        <OutsideSites sites={itemsForGrade(OUTSIDE_SITES, grade)} />
 
         <footer className="mt-auto rounded-2xl border border-slate-200 bg-white/80 px-4 py-2 text-center text-[11px] leading-tight text-slate-500">
           Built to be used on a phone or tablet with a pen.
